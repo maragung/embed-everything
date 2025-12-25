@@ -1,0 +1,890 @@
+/* Main container */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Header */
+.header {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #334155;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.headerInfo {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.networkBadge {
+  background: #f59e0b;
+  color: #1c1917;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.version {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+/* Main layout */
+.mainLayout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.sidebar {
+  background: rgba(30, 41, 59, 0.7);
+  border-right: 1px solid #334155;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.walletInfo {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #475569;
+}
+
+.addressContainer {
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+  border: 1px solid #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.address {
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+  color: #60a5fa;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.balanceCard {
+  margin-top: 1.5rem;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #475569;
+}
+
+.balanceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.balanceRow:last-child {
+  border-bottom: none;
+}
+
+.balanceAmount {
+  color: #10b981;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.encryptedBalance {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.totalLabel {
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.totalBalance {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* Navigation */
+.navMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.navButton {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navButton:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+
+.navButton.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Network info */
+.networkInfo {
+  margin-top: auto;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+/* Content area */
+.content {
+  padding: 2rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 80px);
+}
+
+/* Dashboard */
+.dashboard {
+  animation: fadeIn 0.3s ease;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.statCard {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+}
+
+.statCard h3 {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #60a5fa;
+}
+
+.statHint {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Pending section */
+.pendingSection {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+}
+
+.pendingSection h3 {
+  color: #f59e0b;
+  margin: 0 0 1rem 0;
+}
+
+.pendingList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pendingItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Recent transactions */
+.recentTransactions {
+  margin-top: 2rem;
+}
+
+.transactionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.transactionItem {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+
+.transactionItem:hover {
+  border-color: #60a5fa;
+}
+
+.txHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.txIn {
+  color: #10b981;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+.txOut {
+  color: #ef4444;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+.txAmount {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  margin-right: auto;
+}
+
+.txTime {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.txDetails {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.txHash {
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Forms */
+.formContainer {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.input, .textarea {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.hint {
+  display: block;
+  margin-top: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.balanceInfo {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border: 1px solid #475569;
+}
+
+.infoText {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 1rem 0;
+}
+
+.feeEstimate {
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Buttons */
+.primaryButton {
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.primaryButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  background: transparent;
+  color: #60a5fa;
+  border: 1px solid #60a5fa;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondaryButton:hover {
+  background: rgba(96, 165, 250, 0.1);
+}
+
+.smallButton {
+  background: rgba(96, 165, 250, 0.1);
+  color: #60a5fa;
+  border: 1px solid #60a5fa;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.smallButton:hover {
+  background: rgba(96, 165, 250, 0.2);
+}
+
+/* Auth container */
+.authContainer {
+  max-width: 500px;
+  margin: 5rem auto;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 16px;
+  padding: 3rem;
+  border: 1px solid #475569;
+  text-align: center;
+}
+
+.authTabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+
+.authTab {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.authTab:hover {
+  background: rgba(96, 165, 250, 0.1);
+  color: #60a5fa;
+}
+
+.authForm {
+  text-align: left;
+}
+
+/* Claims container */
+.claimsContainer {
+  animation: fadeIn 0.3s ease;
+}
+
+.transfersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.transferCard {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.transferCard:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+}
+
+.transferHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #475569;
+}
+
+.transferId {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.transferEpoch {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+.transferDetails {
+  margin: 1.5rem 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+.encryptedAmount {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+/* Transactions container */
+.transactionsContainer {
+  animation: fadeIn 0.3s ease;
+}
+
+.transactionFilters {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.filterButton {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterButton:hover {
+  background: rgba(96, 165, 250, 0.1);
+  color: #60a5fa;
+}
+
+.transactionTable {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid #475569;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 120px 80px 120px 1fr 100px;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.7);
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #475569;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 120px 80px 120px 1fr 100px;
+  padding: 1rem;
+  align-items: center;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  transition: background 0.2s;
+}
+
+.tableRow:hover {
+  background: rgba(96, 165, 250, 0.05);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.typeIn {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.typeOut {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.statusConfirmed {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.statusPending {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+/* Export container */
+.exportContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.warningCard {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.warningCard h3 {
+  color: #f59e0b;
+  margin: 0 0 0.5rem 0;
+}
+
+.exportOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.exportCard {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.exportCard h3 {
+  color: #60a5fa;
+  margin: 0 0 0.5rem 0;
+}
+
+.exportCard p {
+  color: #94a3b8;
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+}
+
+.publicKey, .privateKey {
+  display: block;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+  word-break: break-all;
+  color: #60a5fa;
+}
+
+.privateKeyDetails {
+  margin: 1rem 0;
+}
+
+.privateKeyDetails summary {
+  cursor: pointer;
+  color: #60a5fa;
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid #60a5fa;
+}
+
+.dangerZone {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.dangerZone h3 {
+  color: #ef4444;
+  margin: 0 0 0.5rem 0;
+}
+
+.dangerButton {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+.dangerButton:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Messages */
+.errorMessage {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  animation: slideIn 0.3s ease;
+  cursor: pointer;
+}
+
+.successMessage {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid #10b981;
+  color: #a7f3d0;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  animation: slideIn 0.3s ease;
+  cursor: pointer;
+}
+
+/* Loading */
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(96, 165, 250, 0.3);
+  border-radius: 50%;
+  border-top-color: #60a5fa;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+/* No data */
+.noData {
+  text-align: center;
+  padding: 3rem;
+  color: #64748b;
+  font-style: italic;
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 12px;
+  border: 1px dashed #475569;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mainLayout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    display: none;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .transfersList {
+    grid-template-columns: 1fr;
+  }
+  
+  .transactionTable {
+    overflow-x: auto;
+  }
+  
+  .tableHeader, .tableRow {
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 1rem;
+  }
+  
+  .authContainer {
+    padding: 2rem 1rem;
+    margin: 2rem auto;
+  }
+}
